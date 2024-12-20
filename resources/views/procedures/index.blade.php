@@ -36,7 +36,11 @@
                                         <a href="{{ route('procedures.edit', ['lab_id' => $lab_id, 'procedure' => $procedure]) }}" class="btn btn-success mx-2"><b>EDITAR</b></a>
                                         
                                         <!-- Botão EXCLUIR com modal -->
-                                        <button type="button" class="btn btn-danger mx-2" onclick="openModal({{ $procedure->id }})">EXCLUIR</button>
+                                        <form action="{{ route('procedures.inactivate', ['procedure' => $procedure->id]) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja inativar este procedimento?')">
+                                            @csrf
+                                            @method('PUT')
+                                            <button type="submit" class="btn btn-danger mx-2"><b>EXCLUIR</b></button>
+                                        </form>
                                     </td>
                                 </tr>
                             @endforeach

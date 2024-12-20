@@ -55,6 +55,7 @@ Route::group([
         // Rota personalizada para inativar um procedimento
         Route::put('/procedures/{procedure}/inactivate', 'ProcedureController@inactivate')->name('procedures.inactivate');
 
+
         // Rotas de usuários (support)
         Route::resource('users', 'SupportController');
 

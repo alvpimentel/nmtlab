@@ -110,11 +110,7 @@ class ProcedureController extends Controller
 
         $procedure->save();
 
-        return view('procedures.index', [
-            'procedures' => $laboratory->procedures,
-            'lab_id' => $laboratory->id,
-            'laboratory' => $laboratory
-        ]);
+        return redirect()->route('procedures.index', ['lab_id' => $laboratory->id]);
     }
 
 

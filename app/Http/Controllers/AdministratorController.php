@@ -39,7 +39,7 @@ class AdministratorController extends Controller
         //Se o usuário não tem permissão para esta operação retornar erro
         $this->authorize('edit-lab', [$laboratory]);
 
-        $roles = [env('EMPLOYEE_NAME'), env('INTERN_NAME')];
+        $roles = ['Servidor Efetivo', 'Estagiário'];
 
         $title = "Adicionar usuário";
 
@@ -68,7 +68,7 @@ class AdministratorController extends Controller
         $rules = [
             'name'      => 'required|string|min:3|max:50',
             'cpf'       => ['required', 'unique:users', new Cpf],
-            'role'      => ['required', 'in:'.env('INTERN_NAME').','.env('EMPLOYEE_NAME')],
+            'role' => ['required', 'in:Estagiário,Servidor Efetivo'],
             'password'  => 'required|min:8',
         ];
         $request->validate($rules);
@@ -77,16 +77,17 @@ class AdministratorController extends Controller
         $user = new User;
         $user->name = $request->name;
         $user->cpf = $request->cpf;
-        //Guarda informação de role como está no arquivo .env 
+        
         switch ($request->role) {
-            case env('INTERN_NAME'):
+            case 'Estagiário':
                 $user->role = 'intern';
                 break;
 
-            case env('EMPLOYEE_NAME'):
+            case 'Servidor Efetivo':
                 $user->role = 'employee';
                 break;
         }
+
         $user->password = Hash::make($request->password);
         $user->save();
 
