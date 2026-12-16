@@ -58,25 +58,14 @@
                                     <select class="form-control @error('role') is-invalid @enderror" id="role" name="role">
                                         <option value="">Escolha a função</option>
                                         
-                                        @if (isset($user))
-                                            @switch($user->role)
-                                                @case('intern')
-                                                    {{$role_user = env('INTERN_NAME')}}
-                                                    @break
-                                                @case('employee')
-                                                    {{$role_user = env('EMPLOYEE_NAME')}}
-                                                    @break
-                                                @default
-                                            @endswitch
-                                        @endif
-
-                                        @foreach ($roles as $role)
-                                                <option value="{{ $role }}"
-                                                    @if ( isset($user) && $role_user == $role )
-                                                        selected
-                                                    @endif
-                                                    >{{ $role }}</option>
-                                        @endforeach
+                                        <option value="employee"
+                                            {{ old('role', $user->role ?? '') == 'employee' ? 'selected' : '' }}>
+                                            Servidor Efetivo
+                                        </option>
+                                        <option value="intern"
+                                            {{ old('role', $user->role ?? '') == 'intern' ? 'selected' : '' }}>
+                                            Estagiário
+                                        </option>
 
                                     </select>
                                     @error('role')

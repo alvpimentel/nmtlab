@@ -51,14 +51,11 @@ class SupportController extends Controller
      */
     public function create()
     {
-        //Cadastro de novos usuários
         $this->authorize('support');
-
-        $roles = [env('EMPLOYEE_NAME'), env('INTERN_NAME')];
 
         $title = "Adicionar usuário";
 
-        return view('support.create-users', compact(['title', 'roles']));
+        return view('support.create-users', compact('title'));
     }
 
     /**
@@ -69,15 +66,13 @@ class SupportController extends Controller
      */
     public function store(Request $request)
     {
-        //Persiste os dados do novo usuário cadastrado
         $this->authorize('support');
 
-        //Validação dos dados
         $rules = [
-            'name'      => 'required|string|min:3|max:50',
-            'cpf'       => ['required', 'unique:users', new Cpf],
-            'role'      => ['required', 'in:'.env('INTERN_NAME').','.env('EMPLOYEE_NAME')],
-            'password'  => 'required|min:8',
+            'name'     => 'required|string|min:3|max:50',
+            'cpf'      => ['required', 'unique:users', new Cpf],
+            'role'     => 'required|in:intern,employee',
+            'password' => 'required|min:8',
         ];
 
         $request->validate($rules);
@@ -86,21 +81,11 @@ class SupportController extends Controller
 
         $user->name = $request->name;
         $user->cpf = $request->cpf;
-        switch ($request->role) {
-            case env('INTERN_NAME'):
-                $user->role = 'intern';
-                break;
-            
-            case env('EMPLOYEE_NAME'):
-                $user->role = 'employee';
-                break;
-        }
-        $user->password = Hash::make($request->password); //Criptografia da senha
+        $user->role = $request->role;
+        $user->password = Hash::make($request->password);
 
         $user->save();
-        
-        //Se o root deseja adicionar o novo usuário cadastrado como administrador em um laboratório
-        //Redireciona para a página de gerenciamento de permissão de usuários
+
         if ($request->admin == 'on') {
             return redirect()->route('support.connect', $user->id);
         }
@@ -185,10 +170,9 @@ class SupportController extends Controller
 
         $this->authorize('support');
 
-        $roles = [env('EMPLOYEE_NAME'), env('INTERN_NAME')];
         $title = "Editando $user->name";
 
-        return view('support.edit-users', compact(['user', 'roles', 'title']));
+        return view('support.edit-users', compact(['user', 'title']));
     }
 
     /**
@@ -210,7 +194,7 @@ class SupportController extends Controller
         $rules = [
             'name'      => 'required|string|min:3|max:50',
             'cpf'       => ['required', new Cpf],
-            'role'      => 'required', 'in:'.env('INTERN_NAME').','.env('EMPLOYEE_NAME'),
+            'role'      => 'required|in:intern,employee',
         ];
 
         $request->validate($rules);
@@ -221,15 +205,7 @@ class SupportController extends Controller
             if (isset($request->password)) {
                 $user->password = Hash::make($request->password);
             }
-            switch ($request->role) {
-                case env('INTERN_NAME'):
-                    $user->role = 'intern';
-                    break;
-                
-                case env('EMPLOYEE_NAME'):
-                    $user->role = 'employee';
-                    break;
-            }
+            $user->role = $request->role;
         }
 
         if (isset($request->lab_id)) {

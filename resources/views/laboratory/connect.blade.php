@@ -43,10 +43,10 @@
                                         <th>
                                             @switch($user->role)
                                                 @case('intern')
-                                                    {{env('INTERN_NAME')}}
+                                                    Estagiário
                                                     @break
                                                 @case('employee')
-                                                    {{env('EMPLOYEE_NAME')}}
+                                                    Servidor Efetivo
                                                     @break
                                                 @default
                                             @endswitch
@@ -171,10 +171,10 @@
                                         <td>
                                             @switch($user->role)
                                                 @case('intern')
-                                                    {{env('INTERN_NAME')}}
+                                                    Estagiário
                                                     @break
                                                 @case('employee')
-                                                    {{env('EMPLOYEE_NAME')}}
+                                                    Servidor Efetivo
                                                     @break
                                                 @default
                                             @endswitch
