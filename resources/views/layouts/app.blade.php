@@ -31,9 +31,14 @@
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
 
-                <a class="navbar-brand" href="{{ route('home') }}" style="margin-left: 10px">
-                    <img src="{{ url('css/logo.png') }}" alt="" style="max-width: 150px">
-                </a>
+                <div class="d-flex flex-column align-items-start gap-3">
+                    <a class="navbar-brand" href="{{ route('home') }}" style="margin-left: 10px">
+                        <img src="{{ url('css/logo.png') }}" alt="" style="max-width: 150px">
+                    </a>
+                    <span>Mestrado</span>
+                    <span>202226670043</span>
+                </div>
+
                 <div>
                     @yield('header_name')
                 </div>
